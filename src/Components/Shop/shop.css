@@ -1,0 +1,85 @@
+/* shop.css */
+
+/* Hide scrollbars but keep scroll functionality */
+
+/* horizontal & vertical hidden */
+.scrollbar-hidden {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;             /* Chrome, Safari, Opera */
+  }
+  
+  /* small visible scrollbar for custom-scroll (if you prefer) */
+  /* We want to hide vertical but keep smooth scroll; custom-scroll will be hidden */
+  .custom-scroll {
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .custom-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Draggable cursor affordance */
+  .draggable {
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .draggable:active {
+    cursor: grabbing;
+  }
+  
+  /* Small responsive spacing tweaks */
+  @media (max-width: 768px) {
+    .draggable > div { min-width: 220px !important; }
+  }
+  
+  /* Accessibility: show focus outline for keyboard users */
+  .draggable:focus-visible, .scrollbar-hidden:focus-visible {
+    outline: 2px dashed rgba(255,255,255,0.3);
+    outline-offset: 4px;
+  }
+  
+  /* Optionally: slight shadow at top/bottom of scrollable pane to hint content */
+  .custom-scroll {
+    position: relative;
+  }
+  .custom-scroll::before,
+  .custom-scroll::after {
+    content: "";
+    position: sticky;
+    left: 0;
+    right: 0;
+    height: 18px;
+    pointer-events: none;
+  }
+  .custom-scroll::before {
+    top: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35), transparent);
+  }
+  .custom-scroll::after {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.35), transparent);
+  }
+
+
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .draggable {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .draggable:active {
+    cursor: grabbing;
+  }
+  

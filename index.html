@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALPENREIN</title>
+
+    <!-- Completely hide Google Translate UI (banner + popup + gadget) -->
+    <style>
+      /* Hide Google Translate UI completely */
+      .goog-te-banner-frame.skiptranslate,
+      .goog-tooltip,
+      .goog-tooltip:hover,
+      .goog-te-balloon-frame,
+      #goog-gt-tt,
+      iframe[id^=":"] {
+        display: none !important;
+      }
+    
+      .goog-text-highlight {
+        background: none !important;
+        box-shadow: none !important;
+      }
+    
+      #google_translate_element,
+      .goog-te-gadget,
+      .goog-te-gadget-simple,
+      .goog-te-combo,
+      .goog-logo-link {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        height: 0 !important;
+        width: 0 !important;
+      }
+    
+      body {
+        top: 0 !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Hidden translate element (kept for JS API, but fully invisible) -->
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: "en,de,fr",
+            autoDisplay: false,
+          },
+          "google_translate_element"
+        );
+
+        // Restore previously selected language
+        const saved = localStorage.getItem("gt_lang");
+        if (saved) {
+          const observer = new MutationObserver(() => {
+            const combo = document.querySelector("select.goog-te-combo");
+            if (combo) {
+              combo.value = saved;
+              combo.dispatchEvent(new Event("change"));
+              document.documentElement.setAttribute("lang", saved);
+              observer.disconnect();
+            }
+          });
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+      }
+
+      // Force-hide injected frames repeatedly
+      const hideTranslateStuff = () => {
+        document
+          .querySelectorAll(
+            ".goog-te-banner-frame, .goog-te-balloon-frame, .goog-te-gadget, iframe[id^=':']"
+          )
+          .forEach((el) => (el.style.display = "none"));
+        document.body.style.top = "0px";
+      };
+      setInterval(hideTranslateStuff, 500);
+    </script>
+<div className="mt-2 rounded-2xl bg-white/5 p-4 overflow-x-auto scrollbar-hide"></div>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  </body>
+</html>
